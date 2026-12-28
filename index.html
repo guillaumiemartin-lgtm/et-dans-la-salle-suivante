@@ -92,7 +92,7 @@ const entier = (a, b) => Math.floor(entre(a, b + 1));
 const auPif = t => t[Math.floor(Math.random() * t.length)];
 
 // ---------------------------------------------------------------- dessins
-const fiche = {}, familles = {}, images = new Map(), recents = [];
+const fiche = {}, familles = {}, images = new Map();
 
 async function catalogue() {
   const r = await fetch('dessins/catalogue.json');
@@ -102,12 +102,23 @@ async function catalogue() {
     (familles[d.nom.replace(/-\d+$/, '')] ??= []).push(d.nom);
   }
 }
-// Un dessin au hasard dans une famille, en évitant ceux qu'on vient de voir.
-function pioche(famille) {
-  const tous = familles[famille], neufs = tous.filter(n => !recents.includes(n));
-  const n = auPif(neufs.length ? neufs : tous);
-  recents.push(n); if (recents.length > 40) recents.shift();
-  return n;
+// Tirage sans remise : on ne revoit rien d'une liste avant d'en avoir fait le tour.
+const sacs = {}, derniers = {};
+function tire(cle, liste) {
+  if (!sacs[cle]?.length) {
+    const t = sacs[cle] = [...liste];
+    for (let i = t.length - 1; i > 0; i--) { const j = entier(0, i); [t[i], t[j]] = [t[j], t[i]]; }
+    if (t.length > 1 && String(t[t.length - 1]) === String(derniers[cle])) t.unshift(t.pop());   // pas deux fois de suite à la jointure
+  }
+  return derniers[cle] = sacs[cle].pop();
+}
+const pioche = famille => tire(famille, familles[famille]);
+// Combien de cases ? Jamais autant que la fois d'avant pour le même événement ; pour les longs, un écart qui se voit.
+const comptes = {};
+function combien(cle, max) {
+  const ecart = max > 5 ? 2 : 1, avant = comptes[cle] ?? -9, t = [];
+  for (let n = 1; n <= max; n++) if (Math.abs(n - avant) >= ecart) t.push(n);
+  return comptes[cle] = auPif(t);
 }
 const lots = {};
 const ouvre = lot => lots[lot] ??= fetch('dessins/' + lot + '.json')
@@ -151,8 +162,9 @@ function amis(humeur) {
 const scene = (alt, humeur, ...items) =>
   caseDe('bande', LARGE, jeu.etage, [sol(), ...amis(humeur), ...items], alt);
 const heros = famille => debout(pioche(famille), entre(10, 45), 1.5);
-const mini = (famille, alt, avecSol = true) => {
-  const n = pioche(famille), e = fiche[n];
+const mini = (quoi, alt, avecSol = true) => {   // un dessin précis, ou une famille
+  const n = fiche[quoi] ? quoi : pioche(quoi), e = fiche[n];
+  if (e.w > 200) return caseDe('bande', Math.round(e.w * 1.4), jeu.etage, [...(avecSol ? [sol()] : []), [n, 0, 0, 1.4]], alt);   // dessin panoramique : case large
   return caseDe('bande', MINI, jeu.etage, [...(avecSol ? [sol()] : []), [n, 0, 0, Math.max(1.5, MINI / Math.min(e.w, 160))]], alt);
 };
 const recit = famille => caseDe('texte', TEXTE, jeu.etage, [cadre(pioche(famille), 12, 12, TEXTE - 24, BANDE - 24, 2)], 'Récitatif');
@@ -177,26 +189,33 @@ const compagnie = quoi => [
   ...(jeu.petit ? [mini(quoi + 'petit', 'Le petit', false)] : []),
   ...(jeu.moine ? [mini(quoi + 'moine', 'Le moine', false)] : []),
 ];
-const plusieurs = (n, famille, alt) => Array.from({ length:Math.min(n, familles[famille].length) }, () => mini(famille, alt));
+const plusieurs = (max, famille, alt) => {
+  const n = combien(famille, Math.min(max, familles[famille].length)), pris = [], remis = [];
+  while (pris.length < n) { const d = pioche(famille); (pris.includes(d) ? remis : pris).push(d); }   // jamais deux fois le même dans un événement
+  sacs[famille].unshift(...remis);
+  return pris.map(d => mini(d, alt));
+};
+// Les compagnons s'intercalent n'importe où dans l'action.
+const melange = (action, amis) => { for (const c of amis) action.splice(entier(1, action.length), 0, c); return action; };
 
 const GENERATEURS = {
   rien() {
-    const [action, texte, alt] = auPif([
+    const [action, texte, alt] = tire('rien', [
       ['rienpomme', 'textepomme', 'Le barbare mange une pomme.'],
       ['rienvue', 'textevue', 'Le barbare admire la vue.'],
       ['riensieste', 'textesieste', 'Le barbare fait la sieste.']]);
     return [scene('Une salle vide.', 'attend', heros('herosattend')),
-      ...plusieurs(entier(1, 2), action, alt), ...compagnie('rien'), recit(texte), choixDuChemin()];
+      ...melange(plusieurs(3, action, alt), compagnie('rien')), recit(texte), choixDuChemin()];
   },
   combat() {
-    const [qui, pose, action, texte, nom] = auPif([
+    const [qui, pose, action, texte, nom] = tire('combat', [
       ['crocovener', n => debout(n, entre(205, 270), 1.5), 'combatcroco', 'textecombatcroco', 'un crocodile'],
       ['petitvener', n => debout(n, entre(235, 290), 2, 200), 'combatpetit', 'textecombatpetit', 'un petit guerrier'],
       ['cyclopevener', n => [n, entre(210, 270), entre(60, 100), 1.5], 'combatcyclope', 'textecombattete', 'une tête géante'],
       ['chevaliervener', n => debout(n, entre(210, 260), 1.5), 'combatchevalier', 'textecombatchevalier', 'un chevalier']]);
     const perdu = Math.random() < RISQUE_COMBAT;
     const cases = [scene(`Le barbare tombe sur ${nom}.`, 'surpris', pose(pioche(qui)), heros('herosvener')),
-      ...plusieurs(entier(1, 6), action, `Combat contre ${nom}.`), ...compagnie('combatallie'),
+      ...melange(plusieurs(9, action, `Combat contre ${nom}.`), compagnie('combatallie')),
       recit(texte + (perdu ? 'perdu' : ''))];
     if (!perdu) return [...cases, choixDuChemin()];
     jeu.fini = 'mort';
@@ -205,7 +224,7 @@ const GENERATEURS = {
   piege() {
     const perdu = Math.random() < RISQUE_PIEGE;
     const cases = [scene('Une boule à pointes tombe du plafond !', 'surpris', [pioche('rencontreboule'), entre(170, 230), 0, 1.9], heros('herossurpris')),
-      ...plusieurs(entier(1, 2), 'boule', 'La boule à pointes arrive.'), recit(perdu ? 'textepiegeperdu' : 'textepiege')];
+      ...plusieurs(4, 'boule', 'La boule à pointes arrive.'), recit(perdu ? 'textepiegeperdu' : 'textepiege')];
     if (!perdu) return [...cases, choixDuChemin()];
     jeu.fini = 'mort';
     return [...cases, pleine('mortpiegeboule', 'Le barbare est écrasé par la boule.'), ...deuil()];
@@ -214,7 +233,7 @@ const GENERATEURS = {
     jeu.coffre = true;
     const objet = caseDe('texte', MINI, jeu.etage, [cadre(pioche('objet'), 12, 12, MINI - 24, BANDE - 24)], 'Vous trouvez un objet.');
     return [scene('Un coffre !', 'surpris', debout(pioche('rencontrecoffre'), entre(200, 240), 1.2), heros('herossurpris')),
-      ...plusieurs(entier(1, 3), 'coffre', 'Le barbare ouvre le coffre.'), objet, recit('textecoffre'), choixDuChemin()];
+      ...plusieurs(4, 'coffre', 'Le barbare ouvre le coffre.'), objet, recit('textecoffre'), choixDuChemin()];
   },
   rencontre() {
     const qui = auPif(['moine', 'petit'].filter(a => !jeu[a]));
@@ -225,10 +244,10 @@ const GENERATEURS = {
     return [...cases, choixDuChemin()];
   },
   boss() {
-    const [b, nom] = auPif([['cyclope', 'le cyclope'], ['grifon', 'le griffon'], ['dino', 'le dragon']]);
+    const [b, nom] = tire('boss', [['cyclope', 'le cyclope'], ['grifon', 'le griffon'], ['dino', 'le dragon']]);
     const h = pioche('herosvener'), k = 1.15;
     const cases = [geante('rencontreboss' + b, `Le barbare face à ${nom}.`, [h, 8, HAUT - 40 - fiche[h].h * k, k]),
-      ...plusieurs(entier(1, 3), 'combatboss' + b, `Combat contre ${nom}.`), recit('texte' + b)];
+      ...plusieurs(6, 'combatboss' + b, `Combat contre ${nom}.`), recit('texte' + b)];
     if (jeu.coffre) return [...cases, geante('mort' + b, `Le barbare terrasse ${nom} !`), choixDuChemin()];
     jeu.fini = 'mort';
     return [...cases, geante('mortboss' + b, `Le barbare est tué par ${nom}.`), ...deuil()];
@@ -237,7 +256,7 @@ const GENERATEURS = {
     jeu.fini = 'princesse';
     const f = pioche('finprincesse');
     return [scene('Une princesse !', 'surpris', debout(pioche('rencontreprincesse'), entre(250, 310), 1.2), heros('herosattend')),
-      ...plusieurs(entier(1, 4), 'princesserencontre', 'Le barbare et la princesse.'), recit('texteprincesse'),
+      ...plusieurs(5, 'princesserencontre', 'Le barbare et la princesse.'), recit('texteprincesse'),
       caseDe('blanche', PLEINE, jeu.etage, [cadre(f, 10, Math.min(haut(jeu.etage) - 30, HAUT - 370), PLEINE - 20, 360)], 'Fin.')];
   },
 };

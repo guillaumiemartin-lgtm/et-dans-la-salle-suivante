@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Et, dans la salle suivante</title>
+<meta name="claude:search" content="Une bande dessinée interactive en français qui se dessine toute seule. On choisit de monter, d'avancer ou de descendre, et un barbare au long nez explore un donjon de trois étages : combats, pièges, coffres, siestes, boss. L'histoire se déroule sur une longue bande de papier tendue entre deux rouleaux en contreplaqué de peuplier, posés sur du béton, comme un parchemin, à l'encre brune sur papier crème, avec une fine trame de points. BD générative, histoire dont vous êtes le héros, livre-jeu.">
+<style>
+@font-face{font-family:Sanfourche;src:url(data:font/woff2;base64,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) format("woff2")}
+:root{color-scheme:light;--papier:#faf0d8;--encre:#3a1d0c;--bure:#cf9f63;--beton:#9f9d97;--jeu:70px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 32% 12%,rgba(255,255,255,.30),rgba(255,255,255,.12) 50%,rgba(40,36,30,.10)),var(--image,none) 0 0/760px,var(--beton);color:var(--encre);font:20px/1.25 Sanfourche,"Comic Sans MS",cursive;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#metier{container-type:size;position:relative;overflow:hidden;--axe:60px}
+#metier::before{content:"";position:absolute;inset:var(--jeu) var(--axe);box-shadow:4px 9px 20px 2px rgba(26,21,15,.5)}
+#ruban{position:absolute;inset:var(--jeu) var(--axe);display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;--h:calc(100cqh - 2*var(--jeu))}
+#ruban::-webkit-scrollbar{display:none}
+#ruban:active{cursor:grabbing}
+#ruban:focus-visible{outline:3px solid var(--bure);outline-offset:-4px}
+#ruban img{flex:none;height:var(--h);width:calc(var(--h)*var(--l));display:block;user-select:none}
+#amorce{flex:none;width:100cqw;height:var(--h);background:#faf0d8}
+#metier canvas{position:absolute;top:0;height:100%;pointer-events:none}
+</style>
+<main id="metier"><div id="ruban" tabindex="0" role="group" aria-label="La bande dessinée"><div id="amorce" aria-hidden="true"></div></div><canvas id="gauche" aria-hidden="true"></canvas><canvas id="droite" aria-hidden="true"></canvas></main>
+<style>
+footer{padding:4px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));display:grid;grid-template-columns:1fr auto 1fr;gap:10px 20px;align-items:center}
+h1{text-shadow:0 1px 0 rgba(255,255,255,.4);font-size:26px;line-height:1.05;margin:0;font-weight:400}
+#etat{min-height:1.25em;margin:2px 0 0;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#choix,#outils{display:flex;gap:10px}
+#outils{justify-content:flex-end}
+button{font:inherit;color:var(--encre);background:var(--papier);border:2.5px solid var(--encre);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;min-height:46px;padding:6px 16px;box-shadow:2px 4px 7px rgba(26,21,15,.45);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#choix button{font-size:21px;min-height:54px}
+button:hover{background:#fff}
+button:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+button[aria-disabled=true]{box-shadow:none;background:transparent;border-style:dashed;cursor:default;color:#33200f}
+#outils button{box-shadow:none;background:transparent;border-color:transparent;text-decoration:underline;padding-inline:8px}
+#outils button:hover{background:var(--papier);border-color:var(--encre)}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+@media(max-width:860px){footer{grid-template-columns:1fr auto}#choix{grid-column:1/-1;grid-row:2}#choix button{flex:1;padding-inline:6px}h1{font-size:22px}}
+@media(max-width:480px){#etat{font-size:18px}#choix button{font-size:18px;gap:4px;padding-inline:3px}#outils{gap:0}#outils button{padding-inline:6px;font-size:16px}}
+footer{position:relative}
+#question{position:absolute;left:0;right:0;bottom:calc(100% + 6px);margin:0;text-align:center;font-size:31px;line-height:1.1;text-shadow:0 1px 0 rgba(255,255,255,.4);pointer-events:none;transition:opacity .35s}
+#question:empty{opacity:0}
+@media(max-width:860px){#question{position:static;grid-column:1/-1;grid-row:2;font-size:26px;min-height:1.1em}footer #choix{grid-row:3}}
+#pas{position:absolute;bottom:calc(100% - 2px);left:50%;height:calc(var(--jeu) + 8px);z-index:3;pointer-events:none;box-shadow:2px 5px 10px rgba(26,21,15,.5);transform:translateX(-50%) rotate(var(--tour,-2deg));display:block}
+#pas.monte{animation:monte .5s ease-out}#pas.descend{animation:descend .5s ease-out}#pas.avance{animation:avance .5s ease-out}
+@keyframes monte{from{opacity:0;transform:translate(-50%,70px) rotate(6deg)}}
+@keyframes descend{from{opacity:0;transform:translate(-50%,-70px) rotate(-8deg)}}
+@keyframes avance{from{opacity:0;transform:translate(calc(-50% - 110px),0) rotate(-8deg)}}
+</style>
+<footer>
+  <div><h1>Et, dans la salle suivante</h1><p id="etat" role="status">Le barbare arrive...</p></div>
+  <p id="question" aria-live="polite"></p>
+  <div id="choix">
+    <button id="monter" data-sens="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M5 11l7-7 6 8"/></svg>Monter</button>
+    <button id="avancer" data-sens="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-8 6"/></svg>Avancer</button>
+    <button id="descendre" data-sens="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 6-8"/></svg>Descendre</button>
+  </div>
+  <div id="outils"><button id="garder" hidden aria-label="Enregistrer la bande dessinée">Enregistrer</button><button id="rejouer">Recommencer</button></div>
+</footer>
+<script>
+{
+// ---------------------------------------------------------------- réglages
+// Une planche fait 983 unités de haut : trois étages de 316, séparés par un blanc.
+const HAUT = 983, BANDE = 316, PAS = 333.5;
+const haut = etage => (2 - etage) * PAS;          // l'étage 2 est tout en haut
+const LARGE = 466, MINI = 210, TEXTE = 270, PLEINE = 500;
+const CARTE = 1031, MARGE = 24, BORD = 14;          // la marge de papier autour de chaque case
+const TUILE = 100, BROUILLARD = .26;
+
+// Rendu « vieux Macintosh ». Plus un nombre est petit, plus le décor s'efface derrière les personnages.
+const FORCE_MUR = .42, FORCE_PORTE = .8, LISERE = 4, DENSITE = 1.2;
+const FINESSE = .82;                               // taille des points par rapport au dessin
+const PAPIER = [250, 240, 216], ENCRE = [96, 52, 24];      // encre brune sur papier crème
+
+// Chances de chaque événement (sur 15). Changer un nombre suffit à changer l'histoire.
+const CHANCES = { rien:4, combat:3, piege:2, coffre:2, rencontre:2, boss:1, princesse:1 };
+const RISQUE_COMBAT = 1/6, RISQUE_PIEGE = 1/6;
+
+const $ = id => document.getElementById(id);
+const ruban = $('ruban'), amorce = $('amorce');
+const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pause = ms => new Promise(r => setTimeout(r, ms));
+const entre = (a, b) => a + Math.random() * (b - a);
+const entier = (a, b) => Math.floor(entre(a, b + 1));
+const auPif = t => t[Math.floor(Math.random() * t.length)];
+
+// ---------------------------------------------------------------- dessins
+const fiche = {}, familles = {}, images = new Map(), recents = [];
+
+async function catalogue() {
+  const r = await fetch('dessins/catalogue.json');
+  if (!r.ok) throw Error('catalogue ' + r.status);
+  for (const d of await r.json()) {
+    fiche[d.nom] = d;
+    (familles[d.nom.replace(/-\d+$/, '')] ??= []).push(d.nom);
+  }
+}
+// Un dessin au hasard dans une famille, en évitant ceux qu'on vient de voir.
+function pioche(famille) {
+  const tous = familles[famille], neufs = tous.filter(n => !recents.includes(n));
+  const n = auPif(neufs.length ? neufs : tous);
+  recents.push(n); if (recents.length > 40) recents.shift();
+  return n;
+}
+const lots = {};
+const ouvre = lot => lots[lot] ??= fetch('dessins/' + lot + '.json')
+  .then(r => { if (!r.ok) throw Error(lot + ' ' + r.status); return r.json(); })
+  .then(t => Object.fromEntries(t.map(d => [d.nom, d.svg])))
+  .catch(e => { delete lots[lot]; throw e; });
+function charge(nom) {
+  if (!images.has(nom)) images.set(nom, (async () => {
+    const svg = (await ouvre(fiche[nom].lot))[nom];
+    const url = URL.createObjectURL(new Blob([svg], { type:'image/svg+xml' }));
+    const im = new Image(); im.src = url;
+    await im.decode().catch(() => new Promise((ok, non) => im.complete ? ok() : (im.onload = ok, im.onerror = non)));
+    return im;
+  })().catch(e => { images.delete(nom); throw e; }));
+  return images.get(nom);
+}
+
+// ---------------------------------------------------------------- cases
+// Une case est une simple description : largeur, étage, et liste [dessin, x, y, échelle].
+const graine = () => Math.floor(Math.random() * 1e9);
+const caseDe = (genre, w, etage, items, alt) => ({ genre, w, etage, items, alt, graine:graine() });
+
+// Pose un personnage les pieds au sol.
+function debout(nom, x, s, max = 285) {
+  const e = fiche[nom], k = Math.min(s, max / e.h);
+  return [nom, x - e.x * k, 302 + entre(-4, 8) - (e.h + e.y) * k, k];
+}
+// Fait tenir un dessin entier dans un cadre.
+function cadre(nom, x, y, w, h, max = 9) {
+  const e = fiche[nom], k = Math.min(w / e.w, h / e.h, max);
+  return [nom, x + (w - e.w * k) / 2 - e.x * k, y + (h - e.h * k) / 2 - e.y * k, k];
+}
+const sol = () => [pioche('sol'), 0, 200, 2];
+
+function amis(humeur) {
+  const t = [];
+  if (jeu.moine) t.push(debout(pioche('moine' + humeur), entre(120, 175), 1.5, 275));
+  if (jeu.petit) t.push(debout(pioche('petit' + humeur), entre(95, 215), 1.5, 170));
+  return t;
+}
+const scene = (alt, humeur, ...items) =>
+  caseDe('bande', LARGE, jeu.etage, [sol(), ...amis(humeur), ...items], alt);
+const heros = famille => debout(pioche(famille), entre(10, 45), 1.5);
+const mini = (famille, alt, avecSol = true) => {
+  const n = pioche(famille), e = fiche[n];
+  return caseDe('bande', MINI, jeu.etage, [...(avecSol ? [sol()] : []), [n, 0, 0, Math.max(1.5, MINI / Math.min(e.w, 160))]], alt);
+};
+const recit = famille => caseDe('texte', TEXTE, jeu.etage, [cadre(pioche(famille), 12, 12, TEXTE - 24, BANDE - 24, 2)], 'Récitatif');
+const pleine = (famille, alt) => caseDe('blanche', PLEINE, jeu.etage, [cadre(pioche(famille), 20, Math.min(haut(jeu.etage) - 40, HAUT - 410), PLEINE - 40, 400)], alt);
+const geante = (famille, alt, ...plus) => caseDe('geante', PLEINE, jeu.etage, [[pioche(famille), 0, 0, PLEINE / 289], ...plus], alt);
+
+// ---------------------------------------------------------------- histoire
+const neuf = () => ({ etage:1, moine:false, petit:false, coffre:false, fini:null, salles:0 });
+let jeu = neuf(), planche = [], occupe = true, tour = 0;
+
+const choixDuChemin = () => {
+  const decor = [['porte-3', 0, -68, 1.68], ['porteescalier-1', 0, -66, 1.65], ['escalier-3', 0, 168, 1.67]][jeu.etage];
+  return caseDe('bande', LARGE, jeu.etage, [decor, ...amis('attend'), heros('herosattend')], 'Le barbare hésite : où aller ?');
+};
+const laFin = () => caseDe('blanche', 400, jeu.etage, [cadre('fin-1', 60, haut(jeu.etage) + 28, 280, BANDE - 56)], 'Fin.');
+const deuil = () => [
+  ...(jeu.moine ? [mini('deuilmoine', 'Le moine : repose en paix.', false)] : []),
+  ...(jeu.petit ? [mini('deuilpetit', 'Le petit : il est mort !', false)] : []),
+  laFin(),
+];
+const compagnie = quoi => [
+  ...(jeu.petit ? [mini(quoi + 'petit', 'Le petit', false)] : []),
+  ...(jeu.moine ? [mini(quoi + 'moine', 'Le moine', false)] : []),
+];
+const plusieurs = (n, famille, alt) => Array.from({ length:Math.min(n, familles[famille].length) }, () => mini(famille, alt));
+
+const GENERATEURS = {
+  rien() {
+    const [action, texte, alt] = auPif([
+      ['rienpomme', 'textepomme', 'Le barbare mange une pomme.'],
+      ['rienvue', 'textevue', 'Le barbare admire la vue.'],
+      ['riensieste', 'textesieste', 'Le barbare fait la sieste.']]);
+    return [scene('Une salle vide.', 'attend', heros('herosattend')),
+      ...plusieurs(entier(1, 2), action, alt), ...compagnie('rien'), recit(texte), choixDuChemin()];
+  },
+  combat() {
+    const [qui, pose, action, texte, nom] = auPif([
+      ['crocovener', n => debout(n, entre(205, 270), 1.5), 'combatcroco', 'textecombatcroco', 'un crocodile'],
+      ['petitvener', n => debout(n, entre(235, 290), 2, 200), 'combatpetit', 'textecombatpetit', 'un petit guerrier'],
+      ['cyclopevener', n => [n, entre(210, 270), entre(60, 100), 1.5], 'combatcyclope', 'textecombattete', 'une tête géante'],
+      ['chevaliervener', n => debout(n, entre(210, 260), 1.5), 'combatchevalier', 'textecombatchevalier', 'un chevalier']]);
+    const perdu = Math.random() < RISQUE_COMBAT;
+    const cases = [scene(`Le barbare tombe sur ${nom}.`, 'surpris', pose(pioche(qui)), heros('herosvener')),
+      ...plusieurs(entier(1, 6), action, `Combat contre ${nom}.`), ...compagnie('combatallie'),
+      recit(texte + (perdu ? 'perdu' : ''))];
+    if (!perdu) return [...cases, choixDuChemin()];
+    jeu.fini = 'mort';
+    return [...cases, pleine('mort', 'Le barbare est mort.'), ...deuil()];
+  },
+  piege() {
+    const perdu = Math.random() < RISQUE_PIEGE;
+    const cases = [scene('Une boule à pointes tombe du plafond !', 'surpris', [pioche('rencontreboule'), entre(170, 230), 0, 1.9], heros('herossurpris')),
+      ...plusieurs(entier(1, 2), 'boule', 'La boule à pointes arrive.'), recit(perdu ? 'textepiegeperdu' : 'textepiege')];
+    if (!perdu) return [...cases, choixDuChemin()];
+    jeu.fini = 'mort';
+    return [...cases, pleine('mortpiegeboule', 'Le barbare est écrasé par la boule.'), ...deuil()];
+  },
+  coffre() {
+    jeu.coffre = true;
+    const objet = caseDe('texte', MINI, jeu.etage, [cadre(pioche('objet'), 12, 12, MINI - 24, BANDE - 24)], 'Vous trouvez un objet.');
+    return [scene('Un coffre !', 'surpris', debout(pioche('rencontrecoffre'), entre(200, 240), 1.2), heros('herossurpris')),
+      ...plusieurs(entier(1, 3), 'coffre', 'Le barbare ouvre le coffre.'), objet, recit('textecoffre'), choixDuChemin()];
+  },
+  rencontre() {
+    const qui = auPif(['moine', 'petit'].filter(a => !jeu[a]));
+    const items = [debout(pioche('rencontreallie' + qui), entre(230, 290), qui === 'moine' ? 1 : 1.9), heros('herosattend')];
+    const c = scene(qui === 'moine' ? 'Un moine rejoint le barbare.' : 'Le petit veut devenir copain.', 'attend', ...items);
+    const cases = [c, recit(`texte${qui}allie`)];
+    jeu[qui] = true;
+    return [...cases, choixDuChemin()];
+  },
+  boss() {
+    const [b, nom] = auPif([['cyclope', 'le cyclope'], ['grifon', 'le griffon'], ['dino', 'le dragon']]);
+    const h = pioche('herosvener'), k = 1.15;
+    const cases = [geante('rencontreboss' + b, `Le barbare face à ${nom}.`, [h, 8, HAUT - 40 - fiche[h].h * k, k]),
+      ...plusieurs(entier(1, 3), 'combatboss' + b, `Combat contre ${nom}.`), recit('texte' + b)];
+    if (jeu.coffre) return [...cases, geante('mort' + b, `Le barbare terrasse ${nom} !`), choixDuChemin()];
+    jeu.fini = 'mort';
+    return [...cases, geante('mortboss' + b, `Le barbare est tué par ${nom}.`), ...deuil()];
+  },
+  princesse() {
+    jeu.fini = 'princesse';
+    const f = pioche('finprincesse');
+    return [scene('Une princesse !', 'surpris', debout(pioche('rencontreprincesse'), entre(250, 310), 1.2), heros('herosattend')),
+      ...plusieurs(entier(1, 4), 'princesserencontre', 'Le barbare et la princesse.'), recit('texteprincesse'),
+      caseDe('blanche', PLEINE, jeu.etage, [cadre(f, 10, Math.min(haut(jeu.etage) - 30, HAUT - 370), PLEINE - 20, 360)], 'Fin.')];
+  },
+};
+function tirage() {
+  const c = { ...CHANCES }; if (jeu.moine && jeu.petit) c.rencontre = 0;
+  let n = Math.random() * Object.values(c).reduce((a, b) => a + b);
+  for (const k in c) if ((n -= c[k]) < 0) return k;
+  return 'rien';
+}
+function passage(sens) {
+  const avant = jeu.etage; jeu.etage += sens;
+  const n = pioche(sens > 0 ? 'choixhaut' : sens < 0 ? 'choixbas' : 'choixdroit');
+  const milieu = (haut(avant) + haut(jeu.etage)) / 2;
+  return caseDe('blanche', 300, jeu.etage, [cadre(n, 10, milieu, 280, BANDE, 1.6)], ['Le barbare descend.', 'Le barbare avance.', 'Le barbare monte.'][sens + 1]);
+}
+function couverture() {
+  const d = new Date();
+  const c = caseDe('blanche', 380, 1, [cadre('couv-1', 20, 190, 340, 640)], 'Couverture');
+  c.titre = [`Il est ${d.getHours()}h${String(d.getMinutes()).padStart(2, '0')}`, 'dans le donjon lugubre.'];
+  return c;
+}
+
+// ---------------------------------------------------------------- rendu
+// L'image est calculée au pixel près de l'écran : une trame étirée ferait des moirures.
+let K = 1, POINT = 1, PPX = 1;
+function cotes() {
+  const m = $('metier'), entre2 = (a, v, b) => Math.min(b, Math.max(a, v));
+  m.style.setProperty('--axe', Math.round(entre2(34, m.clientWidth * .08, 104)) + 'px');
+  document.body.style.setProperty('--jeu', Math.round(entre2(46, m.clientHeight * .115, 92)) + 'px');
+}
+function echelle() {
+  const ecran = Math.max(1, devicePixelRatio || 1);
+  PPX = ecran < 1.6 ? ecran * 2 : Math.min(3, ecran);      // écran ordinaire : deux points par pixel, pour garder la trame fine
+  cotes();
+  const k = Math.max(300, Math.round(ruban.clientHeight * PPX)) / CARTE, change = k !== K;
+  K = k; POINT = Math.max(1, Math.round(K * FINESSE)); return change;
+}
+let tuiles = [];
+const toile = (w, h) => Object.assign(document.createElement('canvas'), { width:Math.round(w), height:Math.round(h) });
+
+async function preparePierres() {
+  tuiles = await Promise.all(familles.f.map(async n => {
+    const im = await charge(n), c = toile(TUILE * K, TUILE * K);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    return c;
+  }));
+}
+function mur(g, w, y, h, suivant) {
+  g.fillStyle = '#c8c8c8'; g.fillRect(0, y, w, h);
+  for (let ty = 0; ty < h; ty += TUILE) for (let tx = 0; tx < w; tx += TUILE)
+    g.drawImage(tuiles[Math.floor(suivant() * tuiles.length)], tx, y + ty, TUILE, TUILE);
+}
+function hasardFixe(a) {                          // même graine, même mur
+  return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+const DECOR = /^(sol|porte|porteescalier|escalier)-/;
+async function dessine(c, k = K, point = POINT, brut = false) {
+  const ims = await Promise.all(c.items.map(i => charge(i[0])));
+  const W = c.w + 2 * BORD, cv = toile(W * k, CARTE * k), g = cv.getContext('2d', { willReadFrequently:true }), h = hasardFixe(c.graine);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+  g.scale(k, k); g.translate(BORD, MARGE);
+  g.save(); g.beginPath(); g.rect(0, 0, c.w, HAUT); g.clip();
+  const pose = (i, dy, o = g) => { const [n, x, y, s] = c.items[i], e = fiche[n]; o.drawImage(ims[i], x + e.x * s, dy + y + e.y * s, e.w * s, e.h * s); };
+  const voile = (y, haut, force) => { g.fillStyle = `rgba(255,255,255,${1 - force})`; g.fillRect(0, y, c.w, haut); };
+  // Un personnage, posé sur sa propre silhouette blanche élargie.
+  const detache = (i, dy) => {
+    const [n, x, y, z] = c.items[i], e = fiche[n], b = c.genre === 'geante' ? [0, HAUT] : [dy, BANDE];
+    const x0 = Math.max(-LISERE, x + e.x * z), x1 = Math.min(c.w + LISERE, x + (e.x + e.w) * z);
+    const y0 = Math.max(b[0] - LISERE, dy + y + e.y * z), y1 = Math.min(b[0] + b[1] + LISERE, dy + y + (e.y + e.h) * z);
+    if (x1 <= x0 || y1 <= y0) return;
+    // la silhouette n'a pas besoin de détail : on la prépare à une échelle réduite
+    const ks = Math.min(k, .8), o = toile((x1 - x0) * ks + 1, (y1 - y0) * ks + 1), q = o.getContext('2d');
+    q.scale(ks, ks); q.translate(-x0, -y0); pose(i, dy, q);
+    q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#fff'; q.fillRect(0, 0, o.width, o.height);
+    const m = toile(o.width + 2 * LISERE, o.height + 2 * LISERE), h = m.getContext('2d');
+    for (let a = 0; a < 12; a++) h.drawImage(o, LISERE + Math.cos(a * Math.PI / 6) * LISERE * ks, LISERE + Math.sin(a * Math.PI / 6) * LISERE * ks);
+    g.drawImage(m, x0 - LISERE / ks, y0 - LISERE / ks, m.width / ks, m.height / ks);
+    pose(i, dy);
+  };
+  const contenu = (y, haut, dy) => {
+    const n = c.items.map((_, i) => i), nom = i => c.items[i][0];
+    n.filter(i => /^sol-/.test(nom(i))).forEach(i => pose(i, dy)); voile(y, haut, FORCE_MUR / FORCE_PORTE);
+    n.filter(i => DECOR.test(nom(i)) && !/^sol-/.test(nom(i))).forEach(i => pose(i, dy)); voile(y, haut, FORCE_PORTE);
+    n.filter(i => !DECOR.test(nom(i))).forEach(i => detache(i, dy));
+  };
+  if (c.genre === 'bande' || c.genre === 'texte') {
+    for (let e = 0; e < 3; e++) {
+      const y = haut(e); g.save(); g.beginPath(); g.rect(0, y, c.w, BANDE); g.clip();
+      if (e === c.etage && c.genre === 'texte') c.items.forEach((_, i) => pose(i, y));
+      else {
+        mur(g, c.w, y, BANDE, h);
+        if (e === c.etage) contenu(y, BANDE, y); else voile(y, BANDE, BROUILLARD);
+      }
+      g.restore();
+    }
+  } else if (c.genre === 'geante') { mur(g, c.w, 0, HAUT, h); contenu(0, HAUT, 0); }
+  else c.items.forEach((_, i) => pose(i, 0));
+  g.restore();
+  if (c.genre === 'geante') cadreNoir(g, 0, 0, c.w, HAUT);
+  else if (c.genre === 'bande') cadreNoir(g, 0, haut(c.etage), c.w, BANDE);
+  if (c.titre) {
+    await document.fonts.load('38px Sanfourche').catch(() => {});
+    g.fillStyle = '#111'; g.textAlign = 'center'; g.font = '38px Sanfourche,"Comic Sans MS",cursive';
+    c.titre.forEach((l, i) => g.fillText(l, c.w / 2, 90 + i * 44));
+  }
+  trame(cv, k, point);
+  return brut ? cv : enImage(cv, c.alt);
+}
+const cadreNoir = (g, x, y, w, h) => { g.strokeStyle = '#000'; g.lineWidth = 2.6; g.strokeRect(x + 1.3, y + 1.3, w - 2.6, h - 2.6); };
+
+// Tramage d'Atkinson. Les gris passent en points sur une grille ; l'encre d'origine est reposée nette par-dessus.
+function trame(cv, k, p) {
+  const W = cv.width, H = cv.height, g = cv.getContext('2d'), px = g.getImageData(0, 0, W, H), d = px.data;
+  const pui = new Float32Array(256); for (let i = 0; i < 256; i++) pui[i] = i > 251 ? 1 : (i / 255) ** DENSITE;
+  const w = Math.ceil(W / p), h = Math.ceil(H / p), lum = new Float32Array(W * H);
+  let t = new Float32Array(w * h); const nb = new Uint8Array(w * h);
+  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) {
+    const l = (d[4 * i] * .3 + d[4 * i + 1] * .59 + d[4 * i + 2] * .11) / 255, c = (y / p | 0) * w + (x / p | 0);
+    lum[i] = l; t[c] += l; nb[c]++;
+  }
+  for (let i = 0; i < t.length; i++) t[i] = pui[t[i] / nb[i] * 255 + .5 | 0];
+  // on retire d'abord les traits fins du fond à tramer
+  const R = Math.max(1, Math.round(2.4 * k / p));
+  // maximum ou minimum glissant sur 2R+1 points, en temps constant par point
+  const passe = (src, max, pas, n, m, saut) => {
+    const o = new Float32Array(src.length), T = 2 * R + 1, N = n + 2 * R, a = new Float32Array(N), b = new Float32Array(N), v = new Float32Array(N), vide = max ? -9 : 9;
+    for (let j = 0; j < m; j++) {
+      const d = j * saut; v.fill(vide); for (let i = 0; i < n; i++) v[i + R] = src[d + i * pas];
+      for (let i = 0; i < N; i++) { const u = v[i]; a[i] = i % T === 0 ? u : max ? (a[i - 1] > u ? a[i - 1] : u) : (a[i - 1] < u ? a[i - 1] : u); }
+      for (let i = N - 1; i >= 0; i--) { const u = v[i]; b[i] = i === N - 1 || i % T === T - 1 ? u : max ? (b[i + 1] > u ? b[i + 1] : u) : (b[i + 1] < u ? b[i + 1] : u); }
+      for (let i = 0; i < n; i++) { const g1 = b[i], g2 = a[i + 2 * R]; o[d + i * pas] = max ? (g1 > g2 ? g1 : g2) : (g1 < g2 ? g1 : g2); }
+    }
+    return o;
+  };
+  t = passe(passe(passe(passe(t, 1, 1, w, h, w), 1, w, h, w, 1), 0, 1, w, h, w), 0, w, h, w, 1);
+  const fond = t.slice();
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x, v = t[i], b = v < .5 ? 0 : 1, e = (v - b) / 8; t[i] = b;
+    if (x + 1 < w) t[i + 1] += e; if (x + 2 < w) t[i + 2] += e;
+    if (y + 1 < h) { if (x) t[i + w - 1] += e; t[i + w] += e; if (x + 1 < w) t[i + w + 1] += e; }
+    if (y + 2 < h) t[i + 2 * w] += e;
+  }
+  // Un trait se reconnaît à son contraste avec ce qui l'entoure : fort, il est plein ; faible (le décor), pointillé.
+  const con = new Float32Array(W * H);
+  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) con[i] = fond[(y / p | 0) * w + (x / p | 0)] - pui[lum[i] * 255 + .5 | 0];
+  const bordDeTrait = i => { for (const q of [-1, 1, -W, W, -W - 1, -W + 1, W - 1, W + 1]) if (con[i + q] > .4) return true; return false; };
+  for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) {
+    const X = x / p | 0, Y = y / p | 0, c = con[i];
+    const encre = c > .15 && c <= .4 && !bordDeTrait(i) ? ((X + Y) % 2 ? 0 : 1) : Math.min(1, Math.max(0, c * 1.3 - .08));
+    const v = Math.max(0, Math.min(t[Y * w + X], 1 - encre, (lum[i] - .2) * 8));
+    for (let q = 0; q < 3; q++) d[4 * i + q] = ENCRE[q] + (PAPIER[q] - ENCRE[q]) * v;
+  }
+  g.putImageData(px, 0, 0);
+}
+async function enImage(cv, alt = '') {
+  const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+  const im = new Image(); im.src = URL.createObjectURL(blob); im.alt = alt;
+  await im.decode().catch(() => {});
+  return im;
+}
+
+// ---------------------------------------------------------------- rouleaux
+// Le papier est à plat entre les deux axes ; au-delà, il tourne autour d'un cylindre.
+// Chaque rouleau est peint en fines tranches prises dans les vraies cases.
+let cartes = [], vierge, titre, intro, mesures = [], suivre = true, prevu = false;
+const rouleaux = [[$('gauche'), -1], [$('droite'), 1]];
+const NET = Math.min(2, devicePixelRatio || 1);
+
+const papier = (w, dessus, k = K, point = POINT, brut = false) => {
+  const c = toile(w * k, CARTE * k), g = c.getContext('2d');
+  g.scale(c.width / w, c.height / CARTE); g.fillStyle = '#fff'; g.fillRect(0, 0, w, CARTE);
+  dessus?.(g); trame(c, k, point); return brut ? c : enImage(c);
+};
+const calibre = im => { im.style.width = im.naturalWidth / PPX + 'px'; im.style.height = im.naturalHeight / PPX + 'px'; im.draggable = false; return im; };
+const ecrisTitre = g => {
+    g.fillStyle = '#111'; g.textAlign = 'center'; g.font = '165px Sanfourche,"Comic Sans MS",cursive';
+    ['Et, dans', 'la salle', 'suivante'].forEach((l, i) => g.fillText(l, 500, 405 + i * 165));
+};
+// À gauche du titre, tout au début de la bande.
+const INTRO = [
+  '« Et, dans la salle suivante » est une machine de bande dessinée aléatoire, créée dans le cadre de mon diplôme à l\'École supérieure d\'art et de design en 2014.',
+  'Chaque case est générée aléatoirement, si bien que chacune de ces BD dont vous êtes le héros est unique.',
+  'Cette page vise à rendre l\'expérience de 2014 proche de l\'original, puisque cette BD numérique ne fonctionnait pas avec un écran mais était imprimée au fur et à mesure.',
+  'Martin Guillaumie'];
+const LARGE_INTRO = 1060;                           // largeur de l'intro dans la bande enregistrée
+async function papierIntro(fixe, k = K, point = POINT) {
+  // la largeur suit l'écran ; le corps du texte est le plus grand qui tienne
+  const u = CARTE / ruban.clientHeight, w = fixe || Math.round(Math.min(ruban.clientWidth, 620) * u), marge = Math.min(60, w * .07);
+  const i = await papier(w, g => {
+    g.fillStyle = '#111'; g.textBaseline = 'alphabetic';
+    const compose = t => { g.font = `${t}px Sanfourche,"Comic Sans MS",cursive`; const l = [];
+      INTRO.forEach((p, n) => { let c = ''; if (n) l.push(null);
+        for (const m of p.split(' ')) { const e = c ? c + ' ' + m : m; if (c && g.measureText(e).width > w - 2 * marge) { l.push([c, n]); c = m; } else c = e; } l.push([c, n]); }); return l; };
+    const haute = (l, t) => l.reduce((a, x) => a + (x ? 1.32 : .7) * t, 0);
+    let t = fixe ? 46 : Math.min(46, 27 * u), l = compose(t); while (haute(l, t) > CARTE * .86 && t > 12) l = compose(t *= .97);
+    let y = (CARTE - haute(l, t)) / 2 + t;
+    for (const x of l) { if (!x) { y += .7 * t; continue; } g.textAlign = x[1] === 3 ? 'right' : 'left'; g.fillText(x[0], x[1] === 3 ? w - marge : marge, y); y += 1.32 * t; }
+  }, k, point, !!fixe);
+  if (!fixe) i.alt = INTRO.join(' ');
+  return i;
+}
+async function prepareRouleaux() {
+  await document.fonts.load('150px Sanfourche').catch(() => {});
+  const v = await papier(520), t = await papier(1000, ecrisTitre);
+  const i = await papierIntro();
+  t.alt = 'Et, dans la salle suivante'; titre?.remove(); intro?.remove(); vierge = v; titre = calibre(t); intro = calibre(i);
+  amorce.before(intro); amorce.after(titre); mesure();
+}
+function mesure() {
+  cotes(); if (amorce) amorce.style.width = Math.max(70, ruban.clientWidth - (titre?.offsetWidth || 0)) + 'px';
+  mesures = [...ruban.querySelectorAll('img')].map(im => { const b = im.getBoundingClientRect(); return { im, x:b.left - ruban.getBoundingClientRect().left + ruban.scrollLeft, w:b.width }; });
+  const H = $('metier').clientHeight;
+  for (const [cv] of rouleaux) {
+    const axe = ruban.offsetLeft;
+    cv.width = Math.round(2 * axe * NET); cv.style.width = cv.width / NET + 'px'; cv.height = H * NET;
+  }
+  $('gauche').style.left = '0'; $('droite').style.right = '0';
+  const axe = ruban.offsetLeft, y = ruban.offsetTop, h = titre.offsetHeight;
+  amorce.style.height = h + 'px'; prepareBouts(axe, y); prepareOmbre(axe, H, y, h);
+  tourne();
+}
+// Copie un petit bout de bande, à partir de la position s (en pixels), dans une tranche du rouleau.
+function tranche(g, s, l, x, dx, y, h) {
+  let m = mesures.find(m => s >= m.x && s < m.x + m.w), im = m?.im, x0 = m?.x, w = m?.w;
+  if (!m) { im = vierge; w = h * im.naturalWidth / im.naturalHeight; x0 = Math.floor(s / w) * w; }
+  const e = im.naturalWidth / w, sx = (s - x0) * e;
+  g.drawImage(im, sx, 0, Math.max(1, Math.min(l * e, im.naturalWidth - sx)), im.naturalHeight, x, y, dx, h);
+}
+// ---- les bouts des rouleaux : disque et bouton en contreplaqué, axe rond en peuplier
+const matieres = {};
+let bouts = [], ombre;
+async function chargeMatieres() {
+  try {
+    const t = await (await fetch('dessins/matieres.json')).json();
+    await Promise.all(t.map(async m => {
+      if (m.nom === 'beton') return document.body.style.setProperty('--image', `url(${m.image})`);
+      const i = new Image(); i.src = m.image; await new Promise((ok, non) => { i.onload = ok; i.onerror = non; }); matieres[m.nom] = i;
+    }));
+  } catch (e) { console.warn('matières', e); }           // sans textures, il reste des aplats
+}
+// Le profil : rayon selon la distance d au papier. Trois pièces empilées.
+function pieces(F, E) {
+  const D = Math.max(15, Math.min(30, E * .4)), T = Math.max(9, E * .22), fin = E - 13;
+  return [
+    { de:0, a:D, r:F, mat:'jante' },
+    { de:D, a:fin - T, r:F * .23, mat:'tige' },
+    { de:fin - T, a:fin, r:F * .46, mat:'jante' },
+  ];
+}
+function prepareBouts(axe, E) {
+  const F = axe * .76, W = Math.round(2 * axe * NET), H = Math.round(E * NET), P = pieces(F, E);
+  const rayon = d => { for (const p of P) if (d >= p.de && d < p.a) { const b = Math.min(d - p.de, p.a - d); return p.r - (p.mat === 'jante' ? Math.max(0, 1.6 - b) ** 2 * .6 : 0); } return 0; };
+  bouts = [1, -1].map(sens => {                              // 1 : en haut, -1 : en bas
+    const masque = toile(W, H), lumiere = toile(W, H), gm = masque.getContext('2d'), gl = lumiere.getContext('2d');
+    const m = gm.createImageData(W, H), l = gl.createImageData(W, H);
+    for (let y = 0; y < H; y++) {
+      const d = sens > 0 ? E - (y + .5) / NET : (y + .5) / NET, r0 = rayon(d); if (r0 <= 0) continue;
+      const pente = (rayon(d + .6) - rayon(d - .6)) / 1.2, borne = Math.max(-1.4, Math.min(1.4, pente));
+      // ombre d'une pièce large sur la pièce fine d'à côté
+      let creux = 0; for (let q = 1; q <= 9; q++) creux = Math.max(creux, (Math.max(rayon(d + q) - r0, (rayon(d - q) - r0)) / F) * (1 - q / 10));
+      const portee = sens > 0 ? Math.max(0, ...[2, 5, 8, 11, 14].map(q => (rayon(d + q) - r0) / F * (1 - q / 17))) : Math.max(0, ...[2, 5, 8, 11, 14].map(q => (rayon(d - q) - r0) / F * (1 - q / 17)));
+      for (let x = 0; x < W; x++) {
+        const u = ((x + .5) / NET - axe) / r0, i = (y * W + x) * 4;
+        const bord = Math.max(0, Math.min(1, (r0 - Math.abs(u * r0)) * NET + .5)); if (!bord) continue;
+        const c = Math.max(-1, Math.min(1, u)), nz = Math.sqrt(1 - c * c), ny = -borne * sens * -1, n = Math.hypot(1, ny);
+        const dif = Math.max(0, (-.5 * c - .5 * ny + .71 * nz) / n), h = Math.max(0, (-.27 * c - .27 * ny + .925 * nz) / n);
+        const L = Math.max(.12, (.56 + .62 * dif) * (1 - .75 * creux) * (1 - .55 * portee) * (.70 + .30 * Math.sqrt(nz))), S = .07 * h ** 14;
+        const clair = Math.min(1, L) * (1 - S), al = 1 - clair, v = al ? Math.min(255, 255 * S / al) : 0;
+        m.data[i + 3] = bord * 255; l.data[i] = v + 58 * (1 - S); l.data[i + 1] = v + 40; l.data[i + 2] = v + 22; l.data[i + 3] = al * 255;
+      }
+    }
+    gm.putImageData(m, 0, 0); gl.putImageData(l, 0, 0);
+    return { sens, masque, lumiere, E, F, P, cv:toile(W, H) };
+  });
+}
+// Le bois défile autour du cylindre, colonne par colonne, puis reçoit sa forme et sa lumière.
+function tourneBout(b, axe, lu) {
+  const g = b.cv.getContext('2d'), W = b.cv.width, pas = NET > 1 ? 2 : 1;
+  g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, b.cv.height);
+  for (const p of b.P) {
+    const t = matieres[p.mat], y0 = b.sens > 0 ? b.E - p.a : p.de, hy = (p.a - p.de) * NET, r = p.r * NET, c0 = Math.floor(axe * NET - r) - 1, c1 = Math.ceil(axe * NET + r) + 1;
+    if (!t) { g.fillStyle = '#dccfa8'; g.fillRect(c0, y0 * NET, c1 - c0, hy); continue; }
+    const ang = x => Math.asin(Math.max(-1, Math.min(1, (x - axe * NET) / r))), T = t.naturalWidth / (2 * Math.PI);
+    const ht = p.mat === 'jante' ? t.naturalHeight * (p.r < b.F ? 5 / 9 : 1) : Math.min(t.naturalHeight, (p.a - p.de) / p.r * T);
+    for (let x = c0; x < c1; x += pas) {
+      const a = ang(x), l = Math.max(.6, (ang(x + pas) - a) * T), s = (((a + lu / b.F * .9) * T) % t.naturalWidth + t.naturalWidth) % t.naturalWidth;
+      g.drawImage(t, Math.min(s, t.naturalWidth - l), 0, l, ht, x, y0 * NET, pas + .5, hy);
+    }
+  }
+  g.globalCompositeOperation = 'destination-in'; g.drawImage(b.masque, 0, 0);
+  g.globalCompositeOperation = 'source-atop'; g.drawImage(b.lumiere, 0, 0);
+  return b.cv;
+}
+// L'ombre portée sur le béton, calculée une fois.
+function prepareOmbre(axe, H, y, h) {
+  ombre = rouleaux.map(([, cote]) => {
+    const c = toile(2 * axe * NET, H * NET), g = c.getContext('2d'), loin = 9999, F = axe * .76, e = NET * Math.min(1, axe * .24 / 18);   // l'ombre tient dans la marge
+    g.shadowColor = 'rgba(24,18,12,.62)'; g.shadowBlur = 13 * e; g.shadowOffsetX = loin + 5 * e; g.shadowOffsetY = 8 * e;
+    for (const b of bouts) g.drawImage(b.masque, -loin, (b.sens > 0 ? 0 : y + h) * NET);
+    g.fillStyle = '#000'; g.fillRect((cote < 0 ? axe - F * .85 : axe) * NET - loin, y * NET, F * .85 * NET, h * NET);
+    g.shadowColor = 'transparent'; g.clearRect(cote < 0 ? axe * NET : 0, y * NET, axe * NET, h * NET);
+    // et celle du disque du haut sur le papier, à part
+    const p = toile(2 * axe * NET, 40 * NET), q = p.getContext('2d');
+    q.shadowColor = 'rgba(48,28,10,.62)'; q.shadowBlur = 12 * e; q.shadowOffsetX = loin + 4 * e; q.shadowOffsetY = 6 * e;
+    q.drawImage(bouts[0].masque, -loin, -y * NET); c.papier = p;
+    return c;
+  });
+}
+function tourne() {
+  prevu = false; if (!vierge || !ombre) return;
+  const y = ruban.offsetTop, h = titre.offsetHeight, lu = ruban.scrollLeft, vue = ruban.clientWidth;
+  const axe = ruban.offsetLeft, tetes = bouts.map(b => tourneBout(b, axe, lu));
+  for (const [q, [cv, cote]] of rouleaux.entries()) {
+    const g = cv.getContext('2d'), H = cv.height / NET;
+    // le rouleau de gauche grossit à mesure qu'on lit, celui de droite maigrit
+    const part = lu / (lu + 6000), R = (axe * .76 - 5) * (cote < 0 ? .6 + .4 * part : 1 - .35 * part);
+    const s0 = cote < 0 ? lu : lu + vue;
+    g.setTransform(NET, 0, 0, NET, 0, 0); g.clearRect(0, 0, 2 * axe, H);
+    g.drawImage(ombre[q], 0, 0, 2 * axe, H);
+    // tranches calées sur les pixels de l'écran, sinon leurs bords se voient
+    const px = v => Math.round(v * NET) / NET, X0 = px(axe), pas = 2 / NET, n = Math.floor(R / pas);
+    g.fillStyle = `rgb(${PAPIER})`; g.fillRect(cote > 0 ? X0 : X0 - n * pas, y, n * pas, h);
+    for (let i = 0; i < n; i++) {
+      const a = R * Math.asin(i * pas / R), b = R * Math.asin(Math.min(1, (i + 1) * pas / R));
+      if (cote > 0) tranche(g, s0 + a, b - a, X0 + i * pas, pas, y, h);
+      else tranche(g, s0 - b, b - a, X0 - (i + 1) * pas, pas, y, h);
+    }
+    // la première colonne recouvre d'un pixel la partie à plat : pas de couture visible
+    tranche(g, cote > 0 ? s0 - 1 : s0, 1, cote > 0 ? X0 - 1 : X0, 1, y, h);
+    const o = g.createLinearGradient(axe, 0, axe + cote * R, 0);
+    for (let i = 0; i <= 12; i++) { const u = i / 12; o.addColorStop(u, `rgba(52,30,10,${(.8 * (1 - Math.sqrt(1 - u * u * .985)) + .10 * u ** 3).toFixed(3)})`); }
+    g.fillStyle = o; g.fillRect(cote > 0 ? axe : axe - R, y, R, h);
+    // l'ombre du disque du haut tombe sur le papier
+    g.save(); g.beginPath(); g.rect(cote < 0 ? axe - R : 0, y, axe + R, h); g.clip(); g.drawImage(ombre[q].papier, 0, y, 2 * axe, 40); g.restore();
+    g.drawImage(tetes[0], 0, 0, 2 * axe, y); g.drawImage(tetes[1], 0, y + h, 2 * axe, y);
+  }
+}
+const retourne = () => { if (!prevu) { prevu = true; requestAnimationFrame(tourne); } };
+ruban.addEventListener('scroll', retourne, { passive:true });
+
+// Fait tourner les rouleaux jusqu'au bout, avec un léger à-coup de manivelle à chaque case.
+function enroule(n, moi) {
+  const depart = ruban.scrollLeft, but = ruban.scrollWidth - ruban.clientWidth, d = but - depart;
+  const duree = Math.min(11000, Math.max(1300, d / .42)), crans = Math.max(1, n);
+  suivre = true;
+  return new Promise(ok => {
+    let t0;
+    requestAnimationFrame(function pas(t) {
+      if (moi !== tour || !suivre) return ok();
+      t0 ??= t; const u = Math.min(1, (t - t0) / duree);
+      const v = u - .8 * Math.sin(2 * Math.PI * crans * u) / (2 * Math.PI * crans);
+      ruban.scrollLeft = Math.round((depart + d * v) * PPX) / PPX; tourne();
+      u < 1 ? requestAnimationFrame(pas) : ok();
+    });
+  });
+}
+const auBout = () => { ruban.scrollLeft = ruban.scrollWidth; tourne(); };
+let colle = true;
+ruban.addEventListener('scroll', () => { if (!occupe) colle = ruban.scrollLeft + ruban.clientWidth > ruban.scrollWidth - 30; }, { passive:true });
+let attente;
+// Si la taille de l'écran change, on recalcule la trame de toute la bande à la nouvelle échelle.
+async function refait() {
+  if (occupe) return attente = setTimeout(refait, 400);
+  if (!echelle()) return;
+  const moi = tour, fin = colle, part = ruban.scrollLeft / ruban.scrollWidth;
+  try {
+    await preparePierres(); await prepareRouleaux();
+    for (const k of [...cartes]) {
+      const im = await dessine(k.c); if (moi !== tour) return;
+      URL.revokeObjectURL(k.im.src); k.im.replaceWith(calibre(im)); k.im = im;
+    }
+    mesure(); if (fin) auBout(); else ruban.scrollLeft = part * ruban.scrollWidth;
+  } catch (e) { console.error(e); }
+}
+const taille = new ResizeObserver(() => { if (!vierge) return; const c = colle && !occupe; mesure(); if (c) auBout(); clearTimeout(attente); attente = setTimeout(refait, 350); });
+taille.observe($('metier'));
+
+// Tirer le papier à la souris (au doigt, le défilement est déjà naturel).
+let prise = null;
+ruban.addEventListener('pointerdown', e => {
+  suivre = false; if (e.pointerType !== 'mouse' || e.button) return;
+  prise = { x:e.clientX, s:ruban.scrollLeft }; ruban.setPointerCapture(e.pointerId);
+});
+ruban.addEventListener('pointermove', e => { if (prise) ruban.scrollLeft = prise.s + prise.x - e.clientX; });
+for (const e of ['pointerup', 'pointercancel']) ruban.addEventListener(e, () => prise = null);
+ruban.addEventListener('wheel', () => suivre = false, { passive:true });
+
+async function deroule(cases, vite = false) {
+  const moi = tour, ims = await Promise.all(cases.map(c => dessine(c)));
+  if (moi !== tour) return ims.forEach(i => URL.revokeObjectURL(i.src));
+  ims.forEach((im, i) => { const w = cases[i].w + 2 * BORD; ruban.append(calibre(im)); cartes.push({ im, w, c:cases[i] }); });
+  mesure();
+  if (!vite) planche.push(...cases);
+  if (vite || calme) auBout(); else await enroule(cases.length, moi);
+  colle = suivre;
+}
+
+// ---------------------------------------------------------------- commandes
+// Un petit carton avec le barbare qui monte, descend ou avance, posé au-dessus du bouton choisi.
+async function montrePas(nom, sens) {
+  const e = fiche[nom], moi = tour, h = parseFloat(getComputedStyle(document.body).getPropertyValue('--jeu')) + 8, m = 5;
+  const l = Math.min(h * 2, (h - 2 * m) * e.w / e.h + 2 * m), k = 2 * Math.max(1, Math.min(1.5, devicePixelRatio || 1)), im = await charge(nom);
+  const cv = toile(l * k, h * k), g = cv.getContext('2d', { willReadFrequently:true }); g.scale(cv.width / l, cv.height / h);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, l, h);
+  const z = Math.min((l - 2 * m) / e.w, (h - 2 * m) / e.h); g.drawImage(im, (l - e.w * z) / 2, (h - e.h * z) / 2, e.w * z, e.h * z);
+  trame(cv, k * .8, 1); if (moi !== tour) return;
+  $('pas')?.remove();
+  const f = document.querySelector('footer'), b = document.querySelector(`[data-sens="${sens}"]`).getBoundingClientRect(), bord = ruban.offsetLeft * 1.8 + l / 2 + 4, W = f.clientWidth;
+  cv.id = 'pas'; cv.className = sens > 0 ? 'monte' : sens < 0 ? 'descend' : 'avance'; cv.style.width = l + 'px'; cv.style.setProperty('--tour', (sens || .6) * -2.4 + 'deg');
+  cv.style.left = Math.min(W - bord, Math.max(bord, b.left + b.width / 2)) + 'px'; cv.setAttribute('aria-hidden', 'true');
+  f.append(cv);
+}
+function affiche() {
+  const f = jeu.fini, avec = [jeu.petit && 'petit', jeu.moine && 'moine', jeu.coffre && 'trésor'].filter(Boolean).join(', ');
+  const n = `${jeu.salles} salle${jeu.salles > 1 ? 's' : ''}`;
+  $('etat').textContent = occupe ? 'Le papier se déroule...'
+    : f === 'mort' ? `Mort après ${n}.`
+    : f ? `Princesse trouvée en ${n}. Fin !`
+    : avec ? `Avec : ${avec}.` : '';
+  $('question').textContent = occupe || f ? '' : 'Que voulez-vous faire ?';
+  if (!occupe) $('pas')?.remove();
+  for (const b of $('choix').children) {
+    const e = jeu.etage + +b.dataset.sens;
+    b.setAttribute('aria-disabled', occupe || !!f || e < 0 || e > 2);
+  }
+}
+function panne(e) { console.error(e); occupe = false; affiche(); $('etat').textContent = 'Un dessin n\'a pas pu se charger. Recommence la partie.'; }
+
+async function choisir(sens) {
+  const e = jeu.etage + sens;
+  if (occupe || jeu.fini || e < 0 || e > 2) return;
+  const moi = tour; occupe = true;
+  try {
+    const cases = [passage(sens)]; jeu.salles++;
+    montrePas(cases[0].items[0][0], sens).catch(console.warn);
+    cases.push(...GENERATEURS[tirage()]());
+    affiche();
+    await deroule(cases);
+    if (moi === tour) { occupe = false; affiche(); }
+  } catch (x) { if (moi === tour) panne(x); }
+}
+async function commence() {
+  const moi = ++tour; occupe = true; jeu = neuf(); planche = [];
+  cartes.forEach(c => { URL.revokeObjectURL(c.im.src); c.im.remove(); }); cartes = [];
+  $('pas')?.remove(); mesure(); auBout(); affiche();
+  try { await deroule([couverture(), choixDuChemin()]); if (moi === tour) { occupe = false; affiche(); } }
+  catch (x) { if (moi === tour) panne(x); }
+}
+$('choix').addEventListener('click', e => { const b = e.target.closest('button'); if (b) choisir(+b.dataset.sens); });
+$('rejouer').addEventListener('click', commence);
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') { e.preventDefault(); suivre = false; return ruban.scrollBy({ left:-360, behavior:calme ? 'auto' : 'smooth' }); }
+  const s = { ArrowUp:1, ArrowRight:0, ArrowDown:-1 }[e.key];
+  if (s === undefined || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  e.preventDefault(); choisir(s);
+});
+ruban.addEventListener('wheel', e => { if (!e.deltaX && !e.shiftKey && !e.ctrlKey) { ruban.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive:false });
+
+// La bande entière en une seule image, toute en longueur, comme le rouleau déroulé.
+// On écrit le PNG nous-mêmes (16 teintes entre papier et encre) : une toile de navigateur serait trop courte.
+async function enBande() {
+  const larg = LARGE_INTRO + 1000 + cartes.reduce((a, c) => a + c.w, 0), k = larg > 90000 ? 1 : 1.5, pair = v => Math.round(v / 2) * 2;
+  const H = Math.round(CARTE * k), W = pair(LARGE_INTRO * k) + pair(1000 * k) + cartes.reduce((a, c) => a + pair(c.w * k), 0), pas = W / 2 + 1;
+  const px = new Uint8Array(pas * H).fill(255); for (let y = 0; y < H; y++) px[y * pas] = 0;
+  let x = 0;
+  const colle = async (im, w) => {
+    const c = toile(w, H), g = c.getContext('2d', { willReadFrequently:true }); g.fillStyle = `rgb(${PAPIER})`; g.fillRect(0, 0, w, H); g.drawImage(im, 0, 0);
+    const d = g.getImageData(0, 0, w, H).data, n = i => Math.max(0, Math.min(15, Math.round((d[i] - ENCRE[0]) / (PAPIER[0] - ENCRE[0]) * 15)));
+    for (let y = 0; y < H; y++) for (let q = 0, i = y * w * 4, o = y * pas + 1 + x / 2; q < w; q += 2, i += 8) px[o++] = n(i) << 4 | n(i + 4);
+    x += w; await pause(0);
+  };
+  await colle(await papierIntro(LARGE_INTRO, k, 1), pair(LARGE_INTRO * k));
+  await colle(await papier(1000, ecrisTitre, k, 1, true), pair(1000 * k));
+  for (const c of cartes) await colle(await dessine(c.c, k, 1, true), pair(c.w * k));
+  const table = Uint32Array.from({ length:256 }, (_, n) => { for (let i = 0; i < 8; i++) n = n & 1 ? 0xEDB88320 ^ n >>> 1 : n >>> 1; return n; });
+  const bloc = (nom, data) => { const b = new Uint8Array(data.length + 12), v = new DataView(b.buffer); v.setUint32(0, data.length);
+    for (let i = 0; i < 4; i++) b[4 + i] = nom.charCodeAt(i); b.set(data, 8);
+    let c = -1; for (let i = 4; i < b.length - 4; i++) c = table[(c ^ b[i]) & 255] ^ c >>> 8; v.setUint32(b.length - 4, ~c >>> 0); return b; };
+  const tete = new Uint8Array(13), v = new DataView(tete.buffer); v.setUint32(0, W); v.setUint32(4, H); tete.set([4, 3, 0, 0, 0], 8);
+  const pal = new Uint8Array(48); for (let i = 0; i < 16; i++) for (let q = 0; q < 3; q++) pal[i * 3 + q] = Math.round(ENCRE[q] + (PAPIER[q] - ENCRE[q]) * i / 15);
+  const serre = new Uint8Array(await new Response(new Blob([px]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
+  return new Blob([new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]), bloc('IHDR', tete), bloc('PLTE', pal), bloc('IDAT', serre), bloc('IEND', new Uint8Array())], { type:'image/png' });
+}
+function activeEnregistrer(sauve) {
+  $('garder').hidden = false;
+  $('garder').addEventListener('click', async () => {
+    if (occupe) return;
+    const b = $('garder'); b.disabled = true; $('etat').textContent = 'La bande se prépare...';
+    try { await sauve('et-dans-la-salle-suivante.png', await enBande()); affiche(); }
+    catch (e) { console.warn(e); affiche(); if (!/declin|cancel|abort/i.test(e?.message + e?.name + e?.code)) $('etat').textContent = 'L\'image n\'a pas pu être enregistrée.'; }
+    b.disabled = false;
+  });
+}
+// Dans Claude, l'enregistrement passe par l'appli ; ailleurs (GitHub Pages), c'est un téléchargement ordinaire.
+if (window.claude?.use) window.claude.use('downloads').then(d => d && activeEnregistrer((filename, data) => d.save({ filename, data }))).catch(() => {});
+else activeEnregistrer((nom, data) => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(data); a.download = nom;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+});
+
+// ---------------------------------------------------------------- départ
+async function depart(sauve) {
+  try {
+    await Promise.all([catalogue(), chargeMatieres()]); echelle(); await preparePierres(); await prepareRouleaux();
+    for (const l of ['personnages', 'salles', 'recits', 'combats', 'boss']) ouvre(l).catch(() => {});
+    if (!sauve?.planche?.length) return commence();
+    jeu = sauve.jeu; planche = sauve.planche;
+    await deroule(planche, true);
+    occupe = false; affiche();
+  } catch (x) { panne(x); }
+}
+const chaud = window.claude?.hot;
+chaud?.snapshot?.(() => occupe ? null : { jeu, planche });
+chaud?.ready ? chaud.ready(depart) : depart(chaud?.data);
+}
+</script>
+</body>
+</html>
